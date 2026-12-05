@@ -6,23 +6,5 @@
                     "galaxy_hell",
                     "llc"
                 ],
-    "sources":  [
-                    "llc_games/galaxy_hell_win32/galaxy_hell_win32.cpp"
-                ],
-    "headers":  [
-                    "llc_games/galaxy_hell_win32/galaxy_hell_win32.h"
-                ],
-    "inputs":  [
-
-               ],
-    "defines":  [
-
-                ],
-    "include_dirs":  [
-                         "llc/llc",
-                         "llc/llc_engine",
-                         "llc_games/galaxy_hell",
-                         "steamworks_sdk_155/public"
-                     ],
     "interface":  "window"
 }

@@ -3,20 +3,5 @@
     "depends":  [
                     "llc"
                 ],
-    "sources":  [
-                    "llc_games/llc_gpftw_advanced/llc_gpftw_advanced.cpp"
-                ],
-    "headers":  [
-                    "llc_games/llc_gpftw_port.h"
-                ],
-    "inputs":  [
-
-               ],
-    "defines":  [
-
-                ],
-    "include_dirs":  [
-
-                     ],
     "interface":  "window"
 }

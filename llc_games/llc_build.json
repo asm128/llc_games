@@ -5,24 +5,5 @@
                     "llc_engine",
                     "lrt"
                 ],
-    "sources":  [
-                    "llc_games/llc_games/llc_games.cpp",
-                    "llc_games/llc_games/llc_gontrill.cpp"
-                ],
-    "headers":  [
-                    "llc_games/llc_games/llc_games.h",
-                    "llc_games/llc_games/llc_gontrill.h",
-                    "llc_games/llc_games/llc_tictactoe.h"
-                ],
-    "inputs":  [
-
-               ],
-    "defines":  [
-
-                ],
-    "include_dirs":  [
-                         "llc/llc",
-                         "llc/llc_engine"
-                     ],
     "interface":  "window"
 }
