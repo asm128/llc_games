@@ -198,7 +198,7 @@ static	::llc::error_t	drawScoreParticles
 
 		sc_t						textToShow[64]		= {};
 		sprintf_s(textToShow, "%i", particle.Score);
-		const ::llc::vcs			finalText			= textToShow;
+		const ::llc::vcst_t			finalText			= textToShow;
 		::llc::rect2s1_t				rectText			= {{}, {int16_t(font.CharSize.x * finalText.size()), font.CharSize.y}};
 		rectText.Offset = (pixelCoord - ::llc::n2s1_t{int16_t(rectText.Size.x >> 1), int16_t(rectText.Size.y >> 1)});
 
@@ -564,7 +564,7 @@ static	::llc::error_t	drawShip
 	starPos.y = ::llc::clamped(starPos.y, 20.0f, targetMetrics.y - 20.0f);
 	const ::llc::n2<int32_t>			pixelCoord			= {(int32_t)starPos.x, (int32_t)starPos.y};
 
-	const ::llc::vcs					finalText			= solarSystem.Pilots[iShip].Name;
+	const ::llc::vcst_t					finalText			= solarSystem.Pilots[iShip].Name;
 	::llc::rect2s1_t						rectText			= {{}, {int16_t(font.CharSize.x * finalText.size()), font.CharSize.y}};
 	rectText.Offset = (pixelCoord - ::llc::n2s2_t{(rectText.Size.x >> 1), (rectText.Size.y >> 1)}).s1();
 

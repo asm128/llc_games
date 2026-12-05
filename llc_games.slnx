@@ -32,11 +32,6 @@
     <BuildType Solution="Debug-MT|*" Project="Debug" />
     <BuildType Solution="Release-MT|*" Project="Release" />
   </Project>
-  <Project DefaultStartup="true" Path="llc_games_editor/llc_games_editor.vcxproj" Id="fe662981-1458-4a89-9c5c-cd3eda3c427e">
-    <BuildDependency Project="../llc/llc/llc.vcxproj" />
-    <BuildDependency Project="../llc/llc_engine/llc_engine.vcxproj" />
-    <BuildDependency Project="../llc/lrt/lrt.vcxproj" />
-  </Project>
   <Project Path="llc_games/llc_games.vcxproj" Id="b33a66ba-1154-405f-8066-07c9048c5bec">
     <BuildDependency Project="../llc/llc/llc.vcxproj" />
     <BuildDependency Project="../llc/llc_engine/llc_engine.vcxproj" />

@@ -140,16 +140,16 @@ namespace ghg
 
 		::llc::SInputBox		InputBox				= {};
 	
-		::llc::astc<128>		TextScore				= {};
-		::llc::astc<128>		TextHits				= {};
-		::llc::astc<128>		TextShots				= {};
-		::llc::astc<128>		TextBullets				= {};
-		::llc::astc<128>		TextDamageDone			= {};
-		::llc::astc<128>		TextDamageReceived		= {};
-		::llc::astc<128>		TextHitsSurvived		= {};
-		::llc::astc<128>		TextOrbitersLost		= {};
-		::llc::astc<128>		TextKilledShips			= {};
-		::llc::astc<128>		TextKilledOrbiters		= {};
+		::llc::astsc_t<128>		TextScore				= {};
+		::llc::astsc_t<128>		TextHits				= {};
+		::llc::astsc_t<128>		TextShots				= {};
+		::llc::astsc_t<128>		TextBullets				= {};
+		::llc::astsc_t<128>		TextDamageDone			= {};
+		::llc::astsc_t<128>		TextDamageReceived		= {};
+		::llc::astsc_t<128>		TextHitsSurvived		= {};
+		::llc::astsc_t<128>		TextOrbitersLost		= {};
+		::llc::astsc_t<128>		TextKilledShips			= {};
+		::llc::astsc_t<128>		TextKilledOrbiters		= {};
 	};
 
 	struct SUIPlay {
@@ -321,32 +321,32 @@ namespace ghg
 		::llc::apod<sc_t>					InputboxText;
 
 		::llc::aobj<::llc::apod<sc_t>>	FileNames					= {};
-		::llc::vcs						SavegameFolder				= ".";
-		::llc::vcs						ExtensionSaveAuto			= ".auto.ghz";
-		::llc::vcs						ExtensionSaveStage			= ".stage.ghz";
-		::llc::vcs						ExtensionSaveQuick			= ".quick.ghz";
-		::llc::vcs						ExtensionSaveUser			= ".user.ghz";
-		::llc::vcs						ExtensionSave				= ".ghz";
-		::llc::vcs						ExtensionImages				= ".png";
+		::llc::vcst_t						SavegameFolder				= ".";
+		::llc::vcst_t						ExtensionSaveAuto			= ".auto.ghz";
+		::llc::vcst_t						ExtensionSaveStage			= ".stage.ghz";
+		::llc::vcst_t						ExtensionSaveQuick			= ".quick.ghz";
+		::llc::vcst_t						ExtensionSaveUser			= ".user.ghz";
+		::llc::vcst_t						ExtensionSave				= ".ghz";
+		::llc::vcst_t						ExtensionImages				= ".png";
 
-		::llc::vcs						ExtensionProfile			= ".ghp";
-		::llc::vcs						ExtensionCredentials		= ".ghc";
+		::llc::vcst_t						ExtensionProfile			= ".ghp";
+		::llc::vcst_t						ExtensionCredentials		= ".ghc";
 
 		::ghg::APP_STATE				ActiveState					= APP_STATE_Init;
 
 		::llc::error_t					AddNewPlayer				(::llc::vcst_t playerName)			{
 			::llc::trim(playerName);
-			return Players.push_back({::llc::label(::llc::vcs{playerName})});
+			return Players.push_back({::llc::label(playerName)});
 		}
 
 		::llc::error_t					Save						(SAVE_MODE autosaveMode)				{
 #if GH_SAVE_ENABLED
 			sc_t								fileName[4096]				= {};
-			::llc::au0_t							b64PlayerName				= {};
+			::llc::string							b64PlayerName				= {};
 			for(uint32_t iPlayer = 0; iPlayer < Players.size(); ++iPlayer) {
 				b64PlayerName.clear();
 				const ::ghg::SPlayer				& player					= Players[iPlayer];
-				::llc::base64Encode(player.Name, b64PlayerName);
+				if_fail_fe(::llc::base64Encode(player.Name.as<::llc::u0_c>(), b64PlayerName));
 				sprintf_s(fileName, "%s/%s.%llu%s", SavegameFolder.begin(), b64PlayerName.begin(), 0ULL, ExtensionProfile.begin());
 				llc_necall(player.Save(fileName), "iPlayer: %i", iPlayer);
 			}

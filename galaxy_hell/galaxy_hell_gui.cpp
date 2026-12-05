@@ -234,7 +234,7 @@ static	::llc::error_t	guiSetupHome		(::ghg::SGalaxyHellApp & app, ::llc::SDialog
 	app.TunerPlayerCount->ValueLimits.Min	= 1;
 	app.TunerPlayerCount->ValueLimits.Max	= ::ghg::MAX_PLAYERS;
 	app.TunerPlayerCount->FuncValueFormat	= [](::llc::vcst_t & string, uint8_t value, const ::llc::minmax<uint8_t> & /*limits*/) { 
-		string = (value == 1) ? ::llc::vcs("%lli Player") : ::llc::vcs("%lli Players"); 
+		string = (value == 1) ? ::llc::vcst_t("%lli Player") : ::llc::vcst_t("%lli Players"); 
 		return 0; 
 	};
 	app.TunerPlayerCount->SetValue(1);
@@ -406,7 +406,7 @@ static	::llc::error_t	guiHandleHome		(::ghg::SGalaxyHellApp & app, ::llc::SGUI &
 		::llc::aobj<::llc::vcst_t>	pathFileNames;
 		::ghg::listFilesSavegame(app, app.SavegameFolder, pathFileNames);
 
-		pathFileNames.push_back(::llc::vcs{"Back"});
+		pathFileNames.push_back(::llc::vcst_t{"Back"});
 		::dialogCreateLoad(app, app.DialogPerState[::ghg::APP_STATE_Load], pathFileNames, app.DialogPerState[::ghg::APP_STATE_Home].Input, app.DialogPerState[::ghg::APP_STATE_Home].GUI->CursorPos);
 		return ::ghg::APP_STATE_Load;
 #else
@@ -634,9 +634,9 @@ static	::llc::error_t	guiUpdatePlay		(::ghg::SGalaxyHellApp & app) {
 	sprintf_s(app.UIPlay.TextLevel.Storage, "Level: %i", game.PlayState.GlobalState.Stage);
 	sprintfTime("Total Time: "	, app.UIPlay.TextTimeReal	.Storage, game.PlayState.GlobalState.UserTime.Played);
 	sprintfTime("Stage Time: "	, app.UIPlay.TextTimeStage	.Storage, game.PlayState.TimeRealStage);
-	::llc::controlTextSet(gui, 1 + ::ghg::UI_PLAY_Level		, ::llc::vcs{app.UIPlay.TextLevel		.Storage});
-	::llc::controlTextSet(gui, 1 + ::ghg::UI_PLAY_TimeStage , ::llc::vcs{app.UIPlay.TextTimeStage	.Storage});
-	::llc::controlTextSet(gui, 1 + ::ghg::UI_PLAY_TimeReal	, ::llc::vcs{app.UIPlay.TextTimeReal	.Storage});
+	::llc::controlTextSet(gui, 1 + ::ghg::UI_PLAY_Level		, ::llc::vcst_t{app.UIPlay.TextLevel		.Storage});
+	::llc::controlTextSet(gui, 1 + ::ghg::UI_PLAY_TimeStage , ::llc::vcst_t{app.UIPlay.TextTimeStage	.Storage});
+	::llc::controlTextSet(gui, 1 + ::ghg::UI_PLAY_TimeReal	, ::llc::vcst_t{app.UIPlay.TextTimeReal	.Storage});
 
 	if(0 == game.ShipState.SpaceshipManager.ShipCores.size())
 		return 0;

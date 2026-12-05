@@ -1,0 +1,38 @@
+{
+    "project_type":  "StaticLibrary",
+    "depends":  [
+
+                ],
+    "sources":  [
+                    "llc/llc/llc_gui_control_list.cpp",
+                    "llc_games/galaxy_hell/galaxy_hell_app.cpp",
+                    "llc_games/galaxy_hell/galaxy_hell_deco.cpp",
+                    "llc_games/galaxy_hell/galaxy_hell_draw.cpp",
+                    "llc_games/galaxy_hell/galaxy_hell_gui.cpp",
+                    "llc_games/galaxy_hell/galaxy_hell_setup.cpp",
+                    "llc_games/galaxy_hell/galaxy_hell_update.cpp",
+                    "llc_games/galaxy_hell/llc_dialog.cpp"
+                ],
+    "headers":  [
+                    "llc_games/galaxy_hell/llc_galaxy_hell.h",
+                    "llc_games/galaxy_hell/llc_galaxy_hell_app.h",
+                    "llc_games/galaxy_hell/llc_galaxy_hell_deco.h",
+                    "llc_games/galaxy_hell/llc_galaxy_hell_draw.h",
+                    "llc_games/galaxy_hell/llc_galaxy_hell_entity.h",
+                    "llc_games/galaxy_hell/llc_galaxy_hell_ships.h"
+                ],
+    "inputs":  [
+
+               ],
+    "defines":  [
+                    "_LIB"
+                ],
+    "include_dirs":  [
+                         "llc/llc",
+                         "llc/llc_engine"
+                     ],
+    "libraries":  [
+
+                  ],
+    "interface":  "window"
+}
