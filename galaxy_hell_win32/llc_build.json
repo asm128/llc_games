@@ -24,20 +24,5 @@
                          "llc_games/galaxy_hell",
                          "steamworks_sdk_155/public"
                      ],
-    "libraries":  [
-                      "comctl32",
-                      "d2d1",
-                      "d3d11",
-                      "dwrite",
-                      "dxgi",
-                      "dxguid",
-                      "gdi32",
-                      "ole32",
-                      "shcore",
-                      "user32",
-                      "windowscodecs",
-                      "winmm",
-                      "xaudio2"
-                  ],
     "interface":  "window"
 }
