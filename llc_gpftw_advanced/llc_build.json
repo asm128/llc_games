@@ -4,7 +4,7 @@
                     "llc"
                 ],
     "sources":  [
-                    "llc_games/llc_gpftw/llc_gpftw.cpp"
+                    "llc_games/llc_gpftw_advanced/llc_gpftw_advanced.cpp"
                 ],
     "headers":  [
                     "llc_games/llc_gpftw_port.h"
@@ -18,8 +18,5 @@
     "include_dirs":  [
 
                      ],
-    "libraries":  [
-
-                  ],
     "interface":  "window"
 }
