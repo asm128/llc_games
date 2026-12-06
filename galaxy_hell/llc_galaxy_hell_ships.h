@@ -88,8 +88,8 @@ namespace ghg
 
 		::llc::error_t				ResetModelNodes		() {
 			::llc::SRenderNodeManager nodes;
-			for(uint32_t iModel = 0; iModel < ModelNodes.size(); ++iModel) {
-				const uint32_t mesh = Engine.Scene->RenderNodes[ModelNodes.Values[iModel]].Mesh;
+			for(::llc::u2_t iModel = 0; iModel < ModelNodes.size(); ++iModel) {
+				const ::llc::u2_t mesh = Engine.Scene->RenderNodes[ModelNodes.Values[iModel]].Mesh;
 				llc_necs(ModelNodes.Values[iModel] = nodes.Create());
 				::llc::SRenderNode & node = nodes[ModelNodes.Values[iModel]];
 				node.Mesh = mesh;
@@ -114,18 +114,18 @@ namespace ghg
 		const ::llc::m4f2_t&			GetTransform		(::llc::eid_t entity) const { return Engine.Scene->RenderNodes.Transforms[Engine.GetRenderNode(entity)].Model; }
 		::llc::error_t				GetModelMesh		(int32_t model) const { return Engine.Scene->RenderNodes[ModelNodes.Values[ModelNodes.Keys.find(model)]].Mesh; }
 
-		::llc::error_t				GetGeometry			(uint32_t iMesh, ::ghg::SShipGeometry & geometry) const {
+		::llc::error_t				GetGeometry			(::llc::u2_t iMesh, ::ghg::SShipGeometry & geometry) const {
 			const ::llc::SEngineGraphics & graphics = *Engine.Scene->Graphics;
 			const ::llc::SGeometryMesh & mesh = *graphics.Meshes[iMesh];
 			const ::llc::au0_t & positions = graphics.Buffers[mesh.GeometryBuffers[1]]->Data;
 			const ::llc::au0_t & normals = graphics.Buffers[mesh.GeometryBuffers[2]]->Data;
 			const ::llc::au0_t & uv = graphics.Buffers[mesh.GeometryBuffers[3]]->Data;
-			geometry.Triangles = {(const ::llc::tri3f2_t*)positions.begin(), positions.size() / uint32_t(sizeof(::llc::tri3f2_t))};
-			geometry.Normals = {(const ::llc::n3f2_t*)normals.begin(), normals.size() / uint32_t(sizeof(::llc::n3f2_t))};
-			geometry.TextureCoords = {(const ::llc::tri2f2_t*)uv.begin(), uv.size() / uint32_t(sizeof(::llc::tri2f2_t))};
+			geometry.Triangles = {(const ::llc::tri3f2_t*)positions.begin(), positions.size() / ::llc::u2_t(sizeof(::llc::tri3f2_t))};
+			geometry.Normals = {(const ::llc::n3f2_t*)normals.begin(), normals.size() / ::llc::u2_t(sizeof(::llc::n3f2_t))};
+			geometry.TextureCoords = {(const ::llc::tri2f2_t*)uv.begin(), uv.size() / ::llc::u2_t(sizeof(::llc::tri2f2_t))};
 			return 0;
 		}
-		::llc::error_t				GetImage			(uint32_t iSurface, ::llc::gc8bgra & image) const {
+		::llc::error_t				GetImage			(::llc::u2_t iSurface, ::llc::gc8bgra & image) const {
 			const ::llc::SSurface & surface = *Engine.Scene->Graphics->Surfaces[iSurface];
 			image = {(const ::llc::bgra*)surface.Data.begin(), surface.Desc.Dimensions.u2()};
 			return 0;
@@ -142,18 +142,18 @@ namespace ghg
 			return 0;
 		}
 
-		inline	::llc::SBodyCenter&			GetShipPivot		(uint32_t indexShip)				{ return Engine.GetBodyCenter(ShipCoreEntity[indexShip]); }
-		inline	const ::llc::SBodyCenter&	GetShipPivot		(uint32_t indexShip)		const	{ return Engine.GetBodyCenter(ShipCoreEntity[indexShip]); }
+		inline	::llc::SBodyCenter&			GetShipPivot		(::llc::u2_t indexShip)				{ return Engine.GetBodyCenter(ShipCoreEntity[indexShip]); }
+		inline	const ::llc::SBodyCenter&	GetShipPivot		(::llc::u2_t indexShip)		const	{ return Engine.GetBodyCenter(ShipCoreEntity[indexShip]); }
 
-		inline	::llc::n3f2_t&				GetShipPosition		(uint32_t indexShip)				{ return GetShipPivot(indexShip).Position; }
-		inline	const ::llc::n3f2_t&			GetShipPosition		(uint32_t indexShip)		const	{ return GetShipPivot(indexShip).Position; }
+		inline	::llc::n3f2_t&				GetShipPosition		(::llc::u2_t indexShip)				{ return GetShipPivot(indexShip).Position; }
+		inline	const ::llc::n3f2_t&			GetShipPosition		(::llc::u2_t indexShip)		const	{ return GetShipPivot(indexShip).Position; }
 
-		::llc::error_t						GetShipPosition		(uint32_t iShip, ::llc::n3f2_t & output) const { output = GetShipPosition(iShip); return 0; }
+		::llc::error_t						GetShipPosition		(::llc::u2_t iShip, ::llc::n3f2_t & output) const { output = GetShipPosition(iShip); return 0; }
 		
-		::llc::eid_t						GetShipPartEntity	(uint32_t iPart) const { return Engine.Entities.GetIndexChild(ShipPartEntity[iPart], 0); }
+		::llc::eid_t						GetShipPartEntity	(::llc::u2_t iPart) const { return Engine.Entities.GetIndexChild(ShipPartEntity[iPart], 0); }
 
-		::llc::SBodyCenter&					GetOrbiterTransform	(uint32_t iPart)		{ return Engine.GetBodyCenter(GetShipPartEntity(iPart)); }
-		::llc::SBodyForces&					GetShipOrbiterForces(uint32_t iPart)		{ return Engine.GetBodyForces(GetShipPartEntity(iPart)); }
+		::llc::SBodyCenter&					GetOrbiterTransform	(::llc::u2_t iPart)		{ return Engine.GetBodyCenter(GetShipPartEntity(iPart)); }
+		::llc::SBodyForces&					GetShipOrbiterForces(::llc::u2_t iPart)		{ return Engine.GetBodyForces(GetShipPartEntity(iPart)); }
 
 
 #if GH_SAVE_ENABLED

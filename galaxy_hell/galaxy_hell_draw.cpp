@@ -84,7 +84,7 @@ static	::llc::error_t	drawStars			(const ::ghg::SStars & stars, ::llc::g8bgra ta
 		, {0xfF, 0xC0, 0xC0, }
 		, {0xC0, 0xD0, 0xC0, }
 		};
-	for(uint32_t iStar = 0; iStar < stars.Brightness.size(); ++iStar) {
+	for(::llc::u2_t iStar = 0; iStar < stars.Brightness.size(); ++iStar) {
 		::llc::n2f2_t				starPos				= stars.Position[iStar];
 		::llc::bgra					starFinalColor		= colors[iStar % ::llc::size(colors)] * stars.Brightness[iStar];
 		::llc::setPixel(targetPixels, starPos.s1(), starFinalColor);
@@ -111,12 +111,12 @@ static	::llc::error_t	drawDebris
 	( ::llc::g8bgra			targetPixels
 	, const ::ghg::SDebris					& debris
 	, const ::llc::m4f2_t					& matrixVPV
-	, ::llc::grid<uint32_t>				depthBuffer
+	, ::llc::grid<::llc::u2_t>				depthBuffer
 	, const ::llc::view<const ::llc::bgra>	& debrisColors
 	)	{
 
 	float prebrightness = 2.5f * (1.0f / debris.Brightness.size());
-	for(uint32_t iParticle = 0; iParticle < debris.Brightness.size(); ++iParticle) {
+	for(::llc::u2_t iParticle = 0; iParticle < debris.Brightness.size(); ++iParticle) {
 		const ::llc::rgbaf			& colorShot			= debrisColors[iParticle % debrisColors.size()];
 		::llc::n3f2_t				starPos				= debris.Particles.Position[iParticle];
 		starPos					= matrixVPV.Transform(starPos);
@@ -127,7 +127,7 @@ static	::llc::error_t	drawDebris
 		 || pixelCoord.x < 0 || pixelCoord.x >= (int32_t)targetPixels.metrics().x
 		)
 			continue;
-		uint32_t					depth				= uint32_t(starPos.z * 0xFFFFFFFFU);
+		::llc::u2_t					depth				= ::llc::u2_t(starPos.z * 0xFFFFFFFFU);
 		if(depth > depthBuffer[pixelCoord.y][pixelCoord.x])
 			continue;
 		float						brightness		= debris.Brightness[iParticle];
@@ -149,7 +149,7 @@ static	::llc::error_t	drawDebris
 				 || blendPos.x < 0 || blendPos.x >= (int32_t)targetPixels.metrics().x
 				)
 					continue;
-				uint32_t					& blendVal			= depthBuffer[blendPos.y][blendPos.x];
+				::llc::u2_t					& blendVal			= depthBuffer[blendPos.y][blendPos.x];
 				if(depth > blendVal)
 					continue;
 				blendVal				= depth;
@@ -166,14 +166,14 @@ static	::llc::error_t	drawScoreParticles
 	( ::llc::g8bgra	targetPixels
 	, const ::ghg::SScoreParticles	& debris
 	, const ::llc::m4f2_t			& matrixVPV
-	, ::llc::grid<uint32_t>		depthBuffer
+	, ::llc::grid<::llc::u2_t>		depthBuffer
 	, const ::llc::SRasterFont		& font
 	)	{
 
 	stacxpr	double				brightRadius		= 1.5;
 	stacxpr	double				brightRadiusSquared	= brightRadius * brightRadius;
 	stacxpr	double				brightUnit			= 1.0 / brightRadiusSquared;
-	for(uint32_t iParticle = 0; iParticle < debris.Scores.size(); ++iParticle) {
+	for(::llc::u2_t iParticle = 0; iParticle < debris.Scores.size(); ++iParticle) {
 		::llc::n3f2_t				starPos				= debris.Particles.Position[iParticle];
 		starPos					= matrixVPV.Transform(starPos);
 		if(starPos.z > 1 || starPos.z < 0)
@@ -183,7 +183,7 @@ static	::llc::error_t	drawScoreParticles
 		 || pixelCoord.x < 0 || pixelCoord.x >= (int32_t)targetPixels.metrics().x
 		)
 			continue;
-		uint32_t					depth				= uint32_t(starPos.z * 0xFFFFFFFFU);
+		::llc::u2_t					depth				= ::llc::u2_t(starPos.z * 0xFFFFFFFFU);
 		if(depth > depthBuffer[pixelCoord.y][pixelCoord.x])
 			continue;
 
@@ -203,7 +203,7 @@ static	::llc::error_t	drawScoreParticles
 		rectText.Offset = (pixelCoord - ::llc::n2s1_t{int16_t(rectText.Size.x >> 1), int16_t(rectText.Size.y >> 1)});
 
 		llc_necs(::llc::textLineRaster(targetPixels.metrics(), font.CharSize, rectText, font.Texture, finalText, dstCoords));
-		for(uint32_t iCoord = 0; iCoord < dstCoords.size(); ++iCoord) {
+		for(::llc::u2_t iCoord = 0; iCoord < dstCoords.size(); ++iCoord) {
 			::llc::pixelBlend(targetPixels, dstCoords[iCoord].s1(), starFinalColor);
 		}
 	}
@@ -224,7 +224,7 @@ static	::llc::error_t	drawCannonball
 	, ::llc::gu2_t					depthBuffer
 	, ::ghg::SGalaxyHellDrawCache	& drawCache
 	) {
-	uint32_t					pixelsDrawn				= 0;
+	::llc::u2_t					pixelsDrawn				= 0;
 	double						absanim					= fabsf(sinf(animationTime * 2));
 	::llc::m4f2_t				matrixTransform				= {};
 	matrixTransform.Identity();
@@ -237,7 +237,7 @@ static	::llc::error_t	drawCannonball
 		::ghg::SShipGeometry mesh;
 		llc_necs(shipState.GetGeometry(shipState.GetModelMesh(::llc::SHIP_GEOMETRY_Sphere), mesh));
 
-		for(uint32_t iTriangle = 0; iTriangle < mesh.Triangles.size(); ++iTriangle) {
+		for(::llc::u2_t iTriangle = 0; iTriangle < mesh.Triangles.size(); ++iTriangle) {
 			::llc::clear(drawCache.PixelCoords, drawCache.PixelVertexWeights);
 			pixelsDrawn += ::drawShipTriangle(targetPixels, mesh, iTriangle, matrixTransform, matrixTransformVP, shipState.Scene.Global.LightVector, drawCache.PixelCoords, drawCache.PixelVertexWeights, image, drawCache.LightPointsModel, drawCache.LightColorsModel, depthBuffer
 				, [bulletColor, absanim](::llc::g8bgra targetPixels, const ::llc::n2s1_t & pixelCoord, const ::llc::bgra & color) {
@@ -248,8 +248,8 @@ static	::llc::error_t	drawCannonball
 	}
 	{
 		//image.resize({1, 64}, bulletColor);
-		for(uint32_t y = 0; y < image.metrics().y; ++y)
-			image[y][0].a	= uint8_t(y * 2);
+		for(::llc::u2_t y = 0; y < image.metrics().y; ++y)
+			image[y][0].a	= ::llc::u0_t(y * 2);
 		::llc::m4f2_t				mS							= {};
 
 		(void)position; (void)prevPosition;
@@ -278,7 +278,7 @@ static	::llc::error_t	drawCannonball
 		::llc::clear(drawCache.LightPointsModel, drawCache.LightColorsModel);
 		::ghg::SShipGeometry mesh;
 		llc_necs(shipState.GetGeometry(shipState.GetModelMesh(::llc::SHIP_GEOMETRY_Cylinder), mesh));
-		for(uint32_t iTriangle = 0; iTriangle < mesh.Triangles.size(); ++iTriangle) {
+		for(::llc::u2_t iTriangle = 0; iTriangle < mesh.Triangles.size(); ++iTriangle) {
 			::llc::clear(drawCache.PixelCoords, drawCache.PixelVertexWeights);
 			pixelsDrawn += ::drawShipTriangle(targetPixels, mesh, iTriangle, matrixTransform, matrixTransformVP, shipState.Scene.Global.LightVector, drawCache.PixelCoords, drawCache.PixelVertexWeights, image, drawCache.LightPointsModel, drawCache.LightColorsModel, depthBuffer
 				, [](::llc::g8bgra targetPixels, const ::llc::n2s1_t & pixelCoord, const ::llc::bgra & color) {
@@ -298,7 +298,7 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 	, float							animationTime
 	, const ::llc::SSpaceshipCore		& shipCore
 	, const ::llc::SWeapon			& weapon
-	, ::llc::grid<uint32_t>		depthBuffer
+	, ::llc::grid<::llc::u2_t>		depthBuffer
 	, ::llc::apod<::llc::n3f2_t>		& pixelCoordsCache
 	, ::ghg::SGalaxyHellDrawCache	& drawCache
 	) {
@@ -335,7 +335,7 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 		}
 	}
 	const ::llc::n2s2_t			targetMetrics			= targetPixels.metrics().s2();
-	for(uint32_t iShot = 0; iShot < shots.Brightness.size(); ++iShot) {
+	for(::llc::u2_t iShot = 0; iShot < shots.Brightness.size(); ++iShot) {
 		float						brightness				= shots.Brightness[iShot];
 		pixelCoordsCache.clear();
 		const ::llc::n3f2_t			& starPosPrev			= shots.PositionDraw[iShot];
@@ -355,7 +355,7 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 			::drawCannonball(shipState, starPos, starPosPrev, shots.Particles.Direction[iShot], colorShot, animationTime, matrixVPV, targetPixels, depthBuffer, drawCache);
 		}
 		const double			pixelCoordUnit		= 1.0 / (pixelCoordsCache.size());
-		for(uint32_t iPixelCoord = 0, countPixelCoords = pixelCoordsCache.size(); iPixelCoord < countPixelCoords; ++iPixelCoord) {
+		for(::llc::u2_t iPixelCoord = 0, countPixelCoords = pixelCoordsCache.size(); iPixelCoord < countPixelCoords; ++iPixelCoord) {
 			const ::llc::n3f2_t		& pixelCoord		= pixelCoordsCache[iPixelCoord];
 			if(pixelCoord.z < 0 || pixelCoord.z > 1)
 				continue;
@@ -363,8 +363,8 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 			 || pixelCoord.x < 0 || pixelCoord.x >= targetMetrics.x
 			)
 				continue;
-			targetPixels[(uint32_t)pixelCoord.y][(uint32_t)pixelCoord.x]	= colorShot;
-			const uint32_t			depth				= uint32_t(pixelCoord.z * 0xFFFFFFFFU);
+			targetPixels[(::llc::u2_t)pixelCoord.y][(::llc::u2_t)pixelCoord.x]	= colorShot;
+			const ::llc::u2_t			depth				= ::llc::u2_t(pixelCoord.z * 0xFFFFFFFFU);
 			const double			brightRadiusSquared	= brightRadius * brightRadius;
 			double					brightUnit			= 1.0 / brightRadiusSquared * brightness;
 			for(int32_t y = (int32_t)-brightRadius, brightCount = (int32_t)brightRadius; y < brightCount; ++y)
@@ -377,7 +377,7 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 					 || blendPos.x < 0 || blendPos.x >= targetMetrics.x
 					)
 						continue;
-					uint32_t				& blendVal			= depthBuffer[blendPos.y][blendPos.x];
+					::llc::u2_t				& blendVal			= depthBuffer[blendPos.y][blendPos.x];
 					if(depth > blendVal)
 						continue;
 					blendVal			= depth;
@@ -402,7 +402,7 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 	, ::llc::a8bgra			& lightColors
 	, const ::llc::vc8bgra	& debrisColors
 	)						{
-	for(uint32_t iParticle = 0; iParticle < decoState.Debris.Particles.Position.size(); ++iParticle) {
+	for(::llc::u2_t iParticle = 0; iParticle < decoState.Debris.Particles.Position.size(); ++iParticle) {
 		lightPoints.push_back(decoState.Debris.Particles.Position[iParticle]);
 		::llc::rgbaf										colorShot			= debrisColors[iParticle % debrisColors.size()];
 		lightColors.push_back(colorShot * decoState.Debris.Brightness[iParticle]);
@@ -418,11 +418,11 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 	) {
 	constexpr ::llc::bgra		colorLightPlayer		= ::llc::bgra{0xFF, 0x88, 0xFF};
 	constexpr ::llc::bgra		colorLightEnemy			= ::llc::bgra{0xFF, 0x88, 0x88};
-	for(uint32_t iShip = 0; iShip < shipState.SpaceshipManager.ShipCores.size(); ++iShip) {
+	for(::llc::u2_t iShip = 0; iShip < shipState.SpaceshipManager.ShipCores.size(); ++iShip) {
 		lightPoints.push_back(shipState.GetShipPosition(iShip));
 		const ::llc::SSpaceshipCore	& ship					= shipState.SpaceshipManager.ShipCores[iShip];
 		lightColors.push_back((0 == ship.Team) ? colorLightPlayer : colorLightEnemy);
-		for(uint32_t iPart = 0; iPart < shipState.SpaceshipManager.ShipParts[iShip].size(); ++iPart) {
+		for(::llc::u2_t iPart = 0; iPart < shipState.SpaceshipManager.ShipParts[iShip].size(); ++iPart) {
 			const ::llc::SSpaceshipOrbiter									& shipPart				= shipState.SpaceshipManager.Orbiters[shipState.SpaceshipManager.ShipParts[iShip][iPart]];
 			const ::llc::rgbaf								colorShot
 				= (::llc::WEAPON_LOAD_Ray			== shipState.WeaponManager.Weapons[shipPart.Weapon].Shot.Type) ? ::llc::rgbaf{1.0f, 0.1f, 0.0f}
@@ -430,7 +430,7 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 				: (::llc::WEAPON_LOAD_Bullet		== shipState.WeaponManager.Weapons[shipPart.Weapon].Shot.Type) ? ::llc::GRAY
 				: ::llc::rgbaf{::llc::bgra{0xFF, 0xFF, 0xFF}}
 				;
-			for(uint32_t iShot = 0; iShot < shipState.WeaponManager.Shots[shipPart.Weapon].Particles.Position.size(); ++iShot) {
+			for(::llc::u2_t iShot = 0; iShot < shipState.WeaponManager.Shots[shipPart.Weapon].Particles.Position.size(); ++iShot) {
 				lightPoints.push_back(shipState.WeaponManager.Shots[shipPart.Weapon].Particles.Position[iShot]);
 				lightColors.push_back(colorShot);
 			}
@@ -459,7 +459,7 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 	, ::llc::a8bgra				& lightColorsModel
 	) {
 	::llc::clear(lightPointsModel, lightColorsModel);
-	for(uint32_t iLightPoint = 0; iLightPoint < lightPointsWorld.size(); ++iLightPoint) {
+	for(::llc::u2_t iLightPoint = 0; iLightPoint < lightPointsWorld.size(); ++iLightPoint) {
 		const ::llc::n3f2_t								& lightPoint		=	lightPointsWorld[iLightPoint];
 		if((lightPoint - modelPosition).LengthSquared() < (MAX_LIGHT_RANGE * MAX_LIGHT_RANGE)) {
 			lightPointsModel.push_back(lightPoint);
@@ -472,20 +472,20 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 //static	::llc::error_t						getLightArrays
 //	( const ::llc::n3f2_t							& modelPosition
 //	, const ::llc::apod<::llc::n3f2_t>			& lightPointsWorld
-//	, ::llc::apod<uint16_t>							& indicesPointLights
+//	, ::llc::apod<::llc::u1_t>							& indicesPointLights
 //	) {
 //	indicesPointLights.clear();
-//	for(uint32_t iLightPoint = 0; iLightPoint < lightPointsWorld.size(); ++iLightPoint) {
+//	for(::llc::u2_t iLightPoint = 0; iLightPoint < lightPointsWorld.size(); ++iLightPoint) {
 //		const ::llc::n3f2_t								& lightPoint		=	lightPointsWorld[iLightPoint];
 //		if((lightPoint - modelPosition).LengthSquared() < (MAX_LIGHT_RANGE * MAX_LIGHT_RANGE))
-//			indicesPointLights.push_back((uint16_t)iLightPoint);
+//			indicesPointLights.push_back((::llc::u1_t)iLightPoint);
 //	}
 //	return 0;
 //}
 
 ::llc::error_t			ghg::drawOrbiter
 	( const ::ghg::SShipManager			& shipState
-	, const uint32_t					iPartEntity
+	, const ::llc::u2_t					iPartEntity
 	, const ::llc::rgbaf				& shipColor
 	, float								animationTime
 	, const ::llc::m4f2_t				& matrixVP
@@ -493,11 +493,11 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 	, ::llc::gu2_t						depthBuffer
 	, ::ghg::SGalaxyHellDrawCache		& drawCache
 	) {
-	uint32_t												pixelsDrawn				= 0;
+	::llc::u2_t												pixelsDrawn				= 0;
 	const ::llc::vceid						  entityChildren		= shipState.Engine.Entities.GetChildren(iPartEntity);
 	double													absanim					= fabsf(sinf(animationTime * 3));
 	const ::llc::rgbaf								shadedColor				= (absanim < .5) ? ::llc::rgbaf{} : shipColor * (absanim * .5);
-	for(uint32_t iEntity = 0; iEntity < entityChildren.size(); ++iEntity) {
+	for(::llc::u2_t iEntity = 0; iEntity < entityChildren.size(); ++iEntity) {
 		const ::llc::SRenderNode									& entityChild				= shipState.GetNode(entityChildren[iEntity]);
 		if(::llc::EID_INVALID == shipState.Engine.Entities[entityChildren[iEntity]].Parent)
 			continue;
@@ -510,7 +510,7 @@ static	::llc::error_t	drawShots			(::llc::g8bgra targetPixels
 		llc_necs(shipState.GetGeometry(entityChild.Mesh, mesh));
 		::llc::gc8bgra image;
 		llc_necs(shipState.GetImage(shipState.Engine.Scene->Graphics->Skins[entityChild.Skin]->Textures[0], image));
-		for(uint32_t iTriangle = 0; iTriangle < mesh.Triangles.size(); ++iTriangle) {
+		for(::llc::u2_t iTriangle = 0; iTriangle < mesh.Triangles.size(); ++iTriangle) {
 			::llc::clear(drawCache.PixelCoords, drawCache.PixelVertexWeights);
 			pixelsDrawn += ::drawShipTriangle(targetPixels, mesh, iTriangle, matrixTransform, matrixTransformVP, shipState.Scene.Global.LightVector, drawCache.PixelCoords, drawCache.PixelVertexWeights, image, drawCache.LightPointsModel, drawCache.LightColorsModel, depthBuffer
 				, [shadedColor](::llc::g8bgra targetPixels, const ::llc::n2s1_t & pixelCoord, const ::llc::bgra & color) {
@@ -537,10 +537,10 @@ static	::llc::error_t	drawShip
 	, ::ghg::SGalaxyHellDrawCache	& drawCache
 	, const ::llc::SRasterFont		& font
 	) {
-	uint32_t							pixelsDrawn			= 0;
-	const ::llc::bgra					playerColor			= ((uint32_t)iShip < solarSystem.PlayState.Constants.Players) ? ::llc::bgra(solarSystem.Pilots[iShip].Color) : ::llc::bgra(::llc::RED);
+	::llc::u2_t							pixelsDrawn			= 0;
+	const ::llc::bgra					playerColor			= ((::llc::u2_t)iShip < solarSystem.PlayState.Constants.Players) ? ::llc::bgra(solarSystem.Pilots[iShip].Color) : ::llc::bgra(::llc::RED);
 	const ::llc::vcu1_t					shipParts			= solarSystem.ShipState.SpaceshipManager.ShipParts[iShip];
-	for(uint32_t iPart = 0; iPart < shipParts.size(); ++iPart) {
+	for(::llc::u2_t iPart = 0; iPart < shipParts.size(); ++iPart) {
 		const ::llc::SSpaceshipOrbiter				& shipPart			= solarSystem.ShipState.SpaceshipManager.Orbiters[shipParts[iPart]];
 		if(shipPart.Health.Value <= 0)
 			continue;
@@ -578,7 +578,7 @@ static	::llc::error_t	drawShip
 		return 0;
 	const ::llc::SSpaceshipCore & shipCore = solarSystem.ShipState.SpaceshipManager.ShipCores[iShip];
 	const ::llc::bgra playerColor = solarSystem.Pilots[iShip].Color;
-	for(uint32_t iCoord = 0; iCoord < dstCoords.size(); ++iCoord) {
+	for(::llc::u2_t iCoord = 0; iCoord < dstCoords.size(); ++iCoord) {
 		const ::llc::n2u1_t					dstCoord			= dstCoords[iCoord];
 		if(::llc::in_range(dstCoord, {{}, targetPixels.metrics().u1()})) {
 			::llc::setPixel(targetPixels, dstCoord.s1(), (shipCore.Health > 0) ? playerColor : ::llc::bgra(::llc::interpolate_linear(::llc::rgbaf(playerColor), ::llc::rgbaf(targetPixels[dstCoord.y][dstCoord.x]), .8f)));
@@ -599,7 +599,7 @@ static	::llc::error_t	drawExplosion
 	llc_necs(solarSystem.ShipState.GetImage(solarSystem.ShipState.Engine.Scene->Graphics->Skins[explosion.IndexImage]->Textures[0], image));
 	::ghg::SShipGeometry mesh;
 	llc_necs(solarSystem.ShipState.GetGeometry(explosion.IndexMesh, mesh));
-	for(uint32_t iExplosionPart = 0; iExplosionPart < explosion.Particles.Position.size(); ++iExplosionPart) {
+	for(::llc::u2_t iExplosionPart = 0; iExplosionPart < explosion.Particles.Position.size(); ++iExplosionPart) {
 		const ::llc::rangeu1_t				& sliceMesh			= explosion.Slices[iExplosionPart];
 		::llc::m4f2_t						matrixPart			= {};
 		matrixPart.Identity();
@@ -609,10 +609,10 @@ static	::llc::error_t	drawExplosion
 		matrixPart.SetTranslation(explosion.Particles.Position[iExplosionPart], false);
 		::llc::m4f2_t						matrixTransformView	= matrixPart * matrixView;
 		::ghg::getLightArrays(matrixPart.GetTranslation(), drawCache.LightPointsWorld, drawCache.LightColorsWorld, drawCache.LightPointsModel, drawCache.LightColorsModel);
-		for(uint32_t iTriangle = 0, countTriangles = sliceMesh.Count; iTriangle < countTriangles; ++iTriangle) {
+		for(::llc::u2_t iTriangle = 0, countTriangles = sliceMesh.Count; iTriangle < countTriangles; ++iTriangle) {
 			drawCache.PixelCoords			.clear();
 			drawCache.PixelVertexWeights	.clear();
-			const uint32_t						iActualTriangle		= sliceMesh.Offset + iTriangle;
+			const ::llc::u2_t						iActualTriangle		= sliceMesh.Offset + iTriangle;
 			::llc::tri3f2_t						triangleWorld		= mesh.Triangles	[iActualTriangle];
 			::llc::n3f2_t						normal				= mesh.Normals		[iActualTriangle * 3];
 			::llc::tri2f2_t						triangleTexCoords	= mesh.TextureCoords[iActualTriangle];
@@ -644,7 +644,7 @@ static	::llc::error_t	drawExplosion
 	drawCache.RenderTarget->resize(drawCache.RenderTargetMetrics);
 	::llc::pobj<::ghg::TRenderTarget>	renderTarget				= drawCache.RenderTarget;
 	::llc::g8bgra			targetPixels				= renderTarget->Color			; 
-	::llc::grid<uint32_t>				depthBuffer					= renderTarget->DepthStencil	;
+	::llc::grid<::llc::u2_t>				depthBuffer					= renderTarget->DepthStencil	;
 
 	// ------------------------------------------- Transform and Draw
 	if(0 == targetPixels.size())
@@ -675,7 +675,7 @@ static	::llc::error_t	drawExplosion
 		if(drawCache.UseGPU && drawCache.DrawShips)
 			llc_necs(drawCache.DrawShips(solarSystem, drawCache, matrixView));
 		else
-		for(uint32_t iShip = 0; iShip < solarSystem.ShipState.SpaceshipManager.ShipCores.size(); ++iShip) {
+		for(::llc::u2_t iShip = 0; iShip < solarSystem.ShipState.SpaceshipManager.ShipCores.size(); ++iShip) {
 			const ::llc::SSpaceshipCore	& ship						= solarSystem.ShipState.SpaceshipManager.ShipCores[iShip];
 			if(ship.Health <= 0 && ship.Team)
 				continue;
@@ -687,7 +687,7 @@ static	::llc::error_t	drawExplosion
 	{
 		::std::lock_guard		lockUpdate					(mutexUpdate);
 		if(!(drawCache.UseGPU && drawCache.DrawShips))
-		for(uint32_t iExplosion = 0; iExplosion < solarSystem.DecoState.Explosions.size(); ++iExplosion) {
+		for(::llc::u2_t iExplosion = 0; iExplosion < solarSystem.DecoState.Explosions.size(); ++iExplosion) {
 			const ::ghg::SExplosion	& explosion					= solarSystem.DecoState.Explosions[iExplosion];
 			if(0 == explosion.Slices.size())
 				continue;
@@ -696,7 +696,7 @@ static	::llc::error_t	drawExplosion
 	}
 #pragma pack(push, 1)
 	struct SRenderNode	{
-		uint32_t			Mesh				;
+		::llc::u2_t			Mesh				;
 		int32_t				Image				;
 		::llc::sliceu2_t	Slice				;
 		::llc::au2_t		IndicesPointLight	;
@@ -704,10 +704,10 @@ static	::llc::error_t	drawExplosion
 #pragma pack(pop)
 	{
 		::std::lock_guard		lockUpdate			(mutexUpdate);
-		for(uint32_t iShip = 0; iShip < solarSystem.ShipState.SpaceshipManager.ShipCores.size(); ++iShip) {
+		for(::llc::u2_t iShip = 0; iShip < solarSystem.ShipState.SpaceshipManager.ShipCores.size(); ++iShip) {
 			const ::llc::SSpaceshipCore	& shipCore			= solarSystem.ShipState.SpaceshipManager.ShipCores[iShip];
 			const ::llc::au1_t		& shipParts			= solarSystem.ShipState.SpaceshipManager.ShipParts[iShip];
-			for(uint32_t iPart = 0; iPart < shipParts.size(); ++iPart) {
+			for(::llc::u2_t iPart = 0; iPart < shipParts.size(); ++iPart) {
 				const ::llc::SSpaceshipOrbiter	& orbiter			= solarSystem.ShipState.SpaceshipManager.Orbiters[shipParts[iPart]];
 				const ::llc::SWeapon	& weapon			= solarSystem.ShipState.WeaponManager.Weapons[orbiter.Weapon];
 				::drawShots(targetPixels, solarSystem.ShipState, solarSystem.ShipState.WeaponManager.Shots[orbiter.Weapon], matrixView, (float)solarSystem.DecoState.AnimationTime, shipCore, weapon, depthBuffer, drawCache.ShotPixelCoords, drawCache);
