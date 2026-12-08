@@ -40,7 +40,7 @@ LLC_USING_TYPEINT();
 
 static	::llc::error_t	shipCreate				(::ghg::SShipManager & shipState, int32_t teamId, int32_t iGeometry, int32_t iImage) {
 	::llc::SEngine & engine = shipState.Engine;
-	const uint32_t countParts = 6;
+	const ::llc::u2_t countParts = 6;
 	::llc::SSpaceshipCore ship = {};
 	int32_t iEntityMain;
 	llc_necs(iEntityMain = engine.Entities.Create());
@@ -52,7 +52,7 @@ static	::llc::error_t	shipCreate				(::ghg::SShipManager & shipState, int32_t te
 	const int32_t indexShip = shipState.SpaceshipManager.ShipCores.push_back(ship);
 	shipState.SpaceshipManager.ShipParts.push_back({});
 	shipState.SpaceshipManager.ShipScores.push_back({});
-	for(uint32_t iPart = 0; iPart < countParts; ++iPart) {
+	for(::llc::u2_t iPart = 0; iPart < countParts; ++iPart) {
 		int32_t iEntityOrbit;
 		llc_necs(iEntityOrbit = engine.Entities.Create());
 		llc_necs(engine.Entities[iEntityOrbit].RenderNode = engine.Scene->RenderNodes.Create());
@@ -76,7 +76,7 @@ static	::llc::error_t	shipCreate				(::ghg::SShipManager & shipState, int32_t te
 
 		::llc::SSpaceshipOrbiter shipPart = {};
 		shipState.ShipPartEntity.push_back(iEntityOrbit);
-		shipState.SpaceshipManager.ShipParts[indexShip].push_back((uint16_t)shipState.SpaceshipManager.Orbiters.push_back(shipPart));
+		shipState.SpaceshipManager.ShipParts[indexShip].push_back((::llc::u1_t)shipState.SpaceshipManager.Orbiters.push_back(shipPart));
 		shipState.SpaceshipManager.ShipOrbiterActionQueue.push_back({});
 		llc_necs(engine.SetParent(iEntityOrbit, iEntityMain));
 	}
@@ -192,17 +192,17 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 	::llc::geometryBuildCube		(geometryQuads[::llc::SHIP_GEOMETRY_Cube			], {1, 1, 1});
 	::llc::geometryBuildSphere		(geometryQuads[::llc::SHIP_GEOMETRY_Sphere			], 16U, 16U, .5f, {0, 0});
 	::llc::geometryBuildCylinder	(geometryQuads[::llc::SHIP_GEOMETRY_Cylinder		],  1U, 32U, .5, .5, {0, 0}, {1, 1, 1});
-	for(uint32_t iModel = 0; iModel < geometryQuads.size(); ++iModel) {
+	for(::llc::u2_t iModel = 0; iModel < geometryQuads.size(); ++iModel) {
 		const ::llc::SGeometryQuads & source = geometryQuads[iModel];
 		if(0 == source.Triangles.size())
 			continue;
 		int32_t entity;
 		llc_necs(entity = engine.CreateEntityFromGeometry(::llc::get_value_namev((::llc::SHIP_GEOMETRY)iModel), {.5f, .5f, .5f}, false, int32_t(iModel), shipState.ModelNodes
 			, [&source](::llc::SGeometryBuffers & geometry) {
-				for(uint32_t iTriangle = 0; iTriangle < source.Triangles.size(); ++iTriangle) {
+				for(::llc::u2_t iTriangle = 0; iTriangle < source.Triangles.size(); ++iTriangle) {
 					const ::llc::tri3f2_t & triangle = source.Triangles[iTriangle];
 					const ::llc::tri2f2_t & uv = source.TextureCoords[iTriangle];
-					const uint32_t first = geometry.Positions.size();
+					const ::llc::u2_t first = geometry.Positions.size();
 					llc_necs(geometry.Positions.append({triangle.A, triangle.B, triangle.C}));
 					llc_necs(geometry.TextureCoords.append({uv.A, uv.B, uv.C}));
 					llc_necs(geometry.Normals.append({source.Normals[iTriangle / 2], source.Normals[iTriangle / 2], source.Normals[iTriangle / 2]}));
@@ -221,7 +221,7 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 	{
 
 		::llc::apod<::llc::rgbaf>	baseColors;
-		for(uint32_t i = 0; i < 4096; ++i)
+		for(::llc::u2_t i = 0; i < 4096; ++i)
 			baseColors.push_back({(float)::llc::noiseNormal1D(rand()), (float)::llc::noiseNormal1D(rand()), (float)::llc::noiseNormal1D(rand()), 1});
 
 		while(graphics.Surfaces.size() < 256) {
@@ -230,7 +230,7 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 			if_null_fe(graphics.Surfaces[graphics.Surfaces.size() - 1].create());
 			if_null_fe(graphics.Skins[graphics.Skins.size() - 1].create());
 		}
-		for(uint32_t iImage = 0; iImage < graphics.Surfaces.size(); ++iImage) {
+		for(::llc::u2_t iImage = 0; iImage < graphics.Surfaces.size(); ++iImage) {
 			::llc::SSurface & surface = *graphics.Surfaces[iImage];
 			::llc::SSkin & skin = *graphics.Skins[iImage];
 			skin.Material.Color.Diffuse = ::llc::WHITE;
@@ -243,10 +243,10 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 			surface.Desc.Dimensions = {32, 5};
 			llc_necs(surface.Data.resize(32 * 5 * sizeof(::llc::bgra)));
 			::llc::g8bgra image = {(::llc::bgra*)surface.Data.begin(), surface.Desc.Dimensions.u2()};
-			for(uint32_t y = 0; y < image.metrics().y; ++y) {// Generate noise color for planet texture
+			for(::llc::u2_t y = 0; y < image.metrics().y; ++y) {// Generate noise color for planet texture
 				bool						xAffect					= (y % 2);
 				::llc::rgbaf				lineColor				= baseColors[(iImage + (rand() % 4)) % (baseColors.size() - 4)];
-				for(uint32_t x = 0; x < image.metrics().x; ++x) {
+				for(::llc::u2_t x = 0; x < image.metrics().x; ++x) {
 					image[y][x]				= (lineColor * (xAffect ? ::llc::max(.25, ::llc::sin(x * (1.0 / image.metrics().x * ::llc::math_pi))) : 1)).Clamp();
 				}
 			}
@@ -269,7 +269,7 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 
 
 ::llc::error_t			ghg::stageSetup			(::ghg::SGalaxyHell & solarSystem)	{	// Set up enemy ships
-	stacxpr	uint32_t			partHealth				= 100;
+	stacxpr	::llc::u2_t			partHealth				= 100;
 
 	solarSystem.PlayState.TimeStage		= 0;
 	solarSystem.PlayState.TimeRealStage	= 0;
@@ -290,14 +290,14 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 #pragma pack(push, 1)
 	struct SShipOrbiterSetup {
 		::llc::SHIP_PART_TYPE	Type			;
-		uint32_t				MaxHealth		;
+		::llc::u2_t				MaxHealth		;
 		::llc::WEAPON_TYPE		Weapon			;
 		double					MaxDelay		;
 		double					Stability		;
 		::llc::WEAPON_LOAD		Munition		;
 		float					Speed			;
 		int32_t					Damage			;
-		uint8_t					ParticleCount	;
+		::llc::u0_t					ParticleCount	;
 		double					Cooldown		;
 		double					OverheatPerShot	;
 		double					ShotLifetime	;
@@ -348,7 +348,7 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 			solarSystem.PlayState.GlobalState.CameraSwitchDelay	= 0;
 			solarSystem.ShipState.Scene.Global.CameraReset();
 
-			for(uint32_t iPlayer = 0; iPlayer < solarSystem.PlayState.Constants.Players; ++iPlayer) {
+			for(::llc::u2_t iPlayer = 0; iPlayer < solarSystem.PlayState.Constants.Players; ++iPlayer) {
 				const int32_t				indexShip			= ::shipCreate(solarSystem.ShipState, 0, 0, iPlayer);
 				::llc::SBodyCenter			& shipPivot			= solarSystem.ShipState.GetShipPivot(indexShip);
 				shipPivot.Orientation.MakeFromEuler({0, 0, (float)(-::llc::math_pi_2)});
@@ -364,7 +364,7 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 			shipPivot.Position		= {5.0f + 5 * solarSystem.ShipState.SpaceshipManager.ShipCores.size()};
 
 			::llc::au1_t					& enemyShipOrbiters		= solarSystem.ShipState.SpaceshipManager.ShipParts[indexShip];
-			for(uint32_t iPart = 0; iPart < enemyShipOrbiters.size(); ++iPart) {
+			for(::llc::u2_t iPart = 0; iPart < enemyShipOrbiters.size(); ++iPart) {
 				solarSystem.ShipState.Engine.Integrator.Forces[solarSystem.ShipState.Engine.GetRigidBody(solarSystem.ShipState.ShipPartEntity[enemyShipOrbiters[iPart]])].Rotation.y *= float(1 + indexShip * .35);
 			}
 		}
@@ -372,19 +372,19 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 
 		cnstxpr int32_t				DEFAULT_NITRO					= 1;
 		// set up weapons
-		for(uint32_t iShip = 0; iShip < solarSystem.ShipState.SpaceshipManager.ShipCores.size(); ++iShip) {
+		for(::llc::u2_t iShip = 0; iShip < solarSystem.ShipState.SpaceshipManager.ShipCores.size(); ++iShip) {
 			::llc::SSpaceshipCore		& ship							= solarSystem.ShipState.SpaceshipManager.ShipCores[iShip];
 			::llc::au1_t					& shipParts						= solarSystem.ShipState.SpaceshipManager.ShipParts[iShip];
 			ship.Health				= 0;
 			ship.Nitro				= {DEFAULT_NITRO, DEFAULT_NITRO};
 
-			for(uint32_t iPart = 0; iPart < shipParts.size(); ++iPart) {
+			for(::llc::u2_t iPart = 0; iPart < shipParts.size(); ++iPart) {
 				::llc::SSpaceshipOrbiter			& shipPart						= solarSystem.ShipState.SpaceshipManager.Orbiters[shipParts[iPart]];
 				//ship.Team			= iShip ? 1 : 0;
 				int32_t					weapon							= 0;
 				if(0 == ship.Team) {
-					uint32_t				minWeapon						= solarSystem.PlayState.GlobalState.Stage / 4;
-					uint32_t				maxWeapon						= ::llc::min(solarSystem.PlayState.GlobalState.Stage, ::llc::size(weaponDefinitions) - 1);
+					::llc::u2_t				minWeapon						= solarSystem.PlayState.GlobalState.Stage / 4;
+					::llc::u2_t				maxWeapon						= ::llc::min(solarSystem.PlayState.GlobalState.Stage, ::llc::size(weaponDefinitions) - 1);
 
 					weapon				= (int32_t)::llc::clamped(minWeapon + iPart, minWeapon, maxWeapon);
 					solarSystem.ShipState.SpaceshipManager.ShipOrbiterActionQueue[shipParts[0]]->push_back(::llc::SHIP_ACTION_Spawn);
@@ -428,9 +428,9 @@ static	::llc::error_t	modelsSetup			(::ghg::SShipManager & shipState)			{
 				else if(shipPart.Type == ::llc::SHIP_PART_TYPE_ShotgunWafer	) { solarSystem.ShipState.GetNode(solarSystem.ShipState.GetShipPartEntity(shipParts[iPart])).Mesh = solarSystem.ShipState.GetModelMesh(::llc::SHIP_GEOMETRY_WaferShotgun);	}
 				llc_necs(solarSystem.ShipState.Engine.SetHidden(solarSystem.ShipState.GetShipPartEntity(shipParts[iPart]), false));
 				ship.Health				+= shipPart.Health.Value;
-				const uint32_t				width		= ::llc::get_value_count<::llc::WEAPON_LOAD>();
-				const uint32_t				height		= ::llc::get_value_count<::llc::WEAPON_TYPE>();
-				const uint32_t				depth		= ::llc::get_value_count<::llc::SHIP_PART_TYPE>();
+				const ::llc::u2_t				width		= ::llc::get_value_count<::llc::WEAPON_LOAD>();
+				const ::llc::u2_t				height		= ::llc::get_value_count<::llc::WEAPON_TYPE>();
+				const ::llc::u2_t				depth		= ::llc::get_value_count<::llc::SHIP_PART_TYPE>();
 				solarSystem.ShipState.GetNode(solarSystem.ShipState.GetShipPartEntity(shipParts[iPart])).Skin	= iShip * width * height * depth + shipPart.Type * width * height + newWeapon.Type * width + newWeapon.Shot.Type;
 				solarSystem.ShipState.GetNode(solarSystem.ShipState.GetShipPartEntity(shipParts[iPart])).Skin	%= solarSystem.ShipState.Engine.Scene->Graphics->Skins.size();
 				solarSystem.ShipState.Engine.Integrator.Centers[solarSystem.ShipState.Engine.GetRigidBody(solarSystem.ShipState.GetShipPartEntity(shipParts[iPart]))].Orientation = {0, 0, 0, 1};

@@ -22,8 +22,8 @@ namespace ghg
 {
 	LLC_USING_TYPEINT();
 	
-	stacxpr uint16_t	MAX_PLAYERS				= 4;
-	stacxpr uint32_t	MAX_ORBITER_COUNT		= 6;
+	stacxpr ::llc::u1_t	MAX_PLAYERS				= 4;
+	stacxpr ::llc::u2_t	MAX_ORBITER_COUNT		= 6;
 
 #pragma pack(push, 1)
 	stacxpr ::llc::astatic<::llc::bgra, 16>	PLAYER_COLORS	= 
@@ -36,7 +36,7 @@ namespace ghg
 		, 0xFFFF0000U	// RED
 		};
 
-	GDEFINE_ENUM_TYPE(PLAY_TYPE, uint8_t);
+	GDEFINE_ENUM_TYPE(PLAY_TYPE, ::llc::u0_t);
 	GDEFINE_ENUM_VALUE(PLAY_TYPE, FreeRoam		, 0);
 	GDEFINE_ENUM_VALUE(PLAY_TYPE, Campaign		, 1);
 	GDEFINE_ENUM_VALUE(PLAY_TYPE, Deathmatch	, 2);
@@ -92,11 +92,11 @@ namespace ghg
 	};
 	 
 	struct SShipController {
-		uint8_t				Forward					: 1;
-		uint8_t				Back					: 1;
-		uint8_t				Left					: 1;
-		uint8_t				Right					: 1;
-		uint8_t				Turbo					: 1;
+		::llc::u0_t				Forward					: 1;
+		::llc::u0_t				Back					: 1;
+		::llc::u0_t				Left					: 1;
+		::llc::u0_t				Right					: 1;
+		::llc::u0_t				Turbo					: 1;
 	};
 #pragma pack(pop)
 
@@ -131,7 +131,7 @@ namespace ghg
 		::llc::error_t						Save					(::llc::au0_t & output)		const	{
 			llc_necs(output.append({'L', 'G', 'H', '2'}));
 			llc_necs(::llc::savePOD(output, PlayState));
-			for(uint32_t iPlayer = 0; iPlayer < PlayState.Constants.Players; ++iPlayer) {
+			for(::llc::u2_t iPlayer = 0; iPlayer < PlayState.Constants.Players; ++iPlayer) {
 				llc_necs(::llc::saveView(output, Pilots[iPlayer].Name));
 				llc_necs(::llc::savePOD(output, Pilots[iPlayer].Color));
 			}
@@ -147,7 +147,7 @@ namespace ghg
 			::llc::view<const ::ghg::SPlayState>	readPlayState			= {};
 			llc_necs(::llc::loadPOD(input, PlayState));
 			llc_necs(Pilots.resize(PlayState.Constants.Players));
-			for(uint32_t iPlayer = 0; iPlayer < Pilots.size(); ++iPlayer) {
+			for(::llc::u2_t iPlayer = 0; iPlayer < Pilots.size(); ++iPlayer) {
 				llc_necall(::llc::loadLabel(input, Pilots[iPlayer].Name), "iPlayer %i", iPlayer);
 				llc_necall(::llc::loadPOD(input, Pilots[iPlayer].Color), "iPlayer %i", iPlayer);
 			}
@@ -195,7 +195,7 @@ namespace ghg
 
 	::llc::error_t		drawOrbiter
 		( const ::ghg::SShipManager		& shipState
-		, const uint32_t				iPartEntity
+		, const ::llc::u2_t				iPartEntity
 		, const ::llc::rgbaf			& shipColor	
 		, const float					animationTime
 		, const ::llc::m4f2_t			& matrixVP
