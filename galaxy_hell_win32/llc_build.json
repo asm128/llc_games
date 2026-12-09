@@ -1,9 +1,4 @@
 {
-    "depends":  [
-                    "llc_engine",
-                    "lrt",
-                    "galaxy_hell",
-                    "llc"
-                ],
+    "depends":  ["llc_engine", "lrt", "galaxy_hell", "llc"],
     "interface":  "window"
 }
